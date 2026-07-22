@@ -1,0 +1,29 @@
+<h1>Registro Civil de Mascotas</h1>
+
+{{#if error}}
+  <div class="alert">{{error}}</div>
+{{/if}}
+
+<section class="panel">
+  <h2>Agregar mascota</h2>
+  <form id="mascota-form">
+    <input type="text" id="nombre" name="nombre" placeholder="Nombre de la mascota" required />
+    <input type="text" id="rut" name="rut" placeholder="RUT del dueño" required />
+    <button type="submit">Guardar</button>
+  </form>
+  <div id="form-message"></div>
+</section>
+
+<section class="panel">
+  <h2>Mascotas registradas</h2>
+  <ul id="lista-mascotas">
+    {{#each mascotas}}
+      <li>{{this.nombre}} - {{this.rut}}</li>
+    {{else}}
+      <li>No hay mascotas registradas.</li>
+    {{/each}}
+  </ul>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="/app.js"></script>

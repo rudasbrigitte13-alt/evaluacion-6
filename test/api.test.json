@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "name": "API de Registro de Mascotas",
+    "description": "Conjunto de comprobaciones para verificar que el backend responde correctamente y valida entradas clave.",
+    "runCommand": "npm run test:api-json"
+  },
+  "validations": [
+    {
+      "name": "Validación 1: no aceptar mascota sin rut",
+      "request": {
+        "method": "POST",
+        "path": "/api/mascotas",
+        "body": {
+          "nombre": "Rex"
+        }
+      },
+      "expect": {
+        "status": 400,
+        "bodyContains": ["error", "rut"]
+      }
+    },
+    {
+      "name": "Validación 2: no aceptar rut con formato inválido",
+      "request": {
+        "method": "POST",
+        "path": "/api/mascotas",
+        "body": {
+          "nombre": "Max",
+          "rut": "123-abc"
+        }
+      },
+      "expect": {
+        "status": 400,
+        "bodyContains": ["error", "rut"]
+      }
+    },
+    {
+      "name": "Validación 3: crear mascota válida",
+      "request": {
+        "method": "POST",
+        "path": "/api/mascotas",
+        "body": {
+          "nombre": "Luna",
+          "rut": "11111111-1"
+        }
+      },
+      "expect": {
+        "status": 201,
+        "bodyContains": ["nombre", "rut"]
+      }
+    },
+    {
+      "name": "Validación 4: no aceptar mascota duplicada",
+      "request": {
+        "method": "POST",
+        "path": "/api/mascotas",
+        "body": {
+          "nombre": "Luna",
+          "rut": "11111111-1"
+        }
+      },
+      "expect": {
+        "status": 400,
+        "bodyContains": ["error"]
+      }
+    },
+    {
+      "name": "Validación 5: obtener mascota por nombre",
+      "request": {
+        "method": "GET",
+        "path": "/api/mascotas?nombre=Luna"
+      },
+      "expect": {
+        "status": 200,
+        "bodyContains": ["Luna", "11111111-1"]
+      }
+    },
+    {
+      "name": "Validación 6: eliminar mascota por nombre",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/mascotas?nombre=Luna"
+      },
+      "expect": {
+        "status": 200,
+        "bodyContains": ["eliminado"]
+      }
+    },
+    {
+      "name": "Validación 7: GET por rut retorna vacío después de eliminar",
+      "request": {
+        "method": "GET",
+        "path": "/api/mascotas?rut=11111111-1"
+      },
+      "expect": {
+        "status": 200,
+        "bodyEquals": []
+      }
+    }
+  ]
+}
